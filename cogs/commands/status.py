@@ -19,10 +19,10 @@ class Status(commands.Cog):
         embed = discord.Embed(title=f"{user.display_name}'s Status", color=0x000000)
 
         status_emoji = {
-            "online": "<:cybork_online:1228271960233082901> Online",
-            "idle": "<:cybork_idle:1228272291473784852> Idle",
-            "dnd": "<:cybork_dnd:1228272112368750613> Do Not Disturb",
-            "offline": "<:cybork_offline:1228272024829431873> Offline"
+            "online": "<:olympus_online:1228271960233082901> Online",
+            "idle": "<:olympus_idle:1228272291473784852> Idle",
+            "dnd": "<:olympus_dnd:1228272112368750613> Do Not Disturb",
+            "offline": "<:olympus_offline:1228272024829431873> Offline"
         }
 
         member = None
@@ -32,7 +32,7 @@ class Status(commands.Cog):
                 break
 
         if member:
-            status = status_emoji.get(str(member.status), "<:cybork_offline:1228272024829431873> Offline")
+            status = status_emoji.get(str(member.status), "<:olympus_offline:1228272024829431873> Offline")
             embed.add_field(name="Status:", value=status, inline=False)
 
             avatar_url = member.avatar.url if member.avatar else member.default_avatar.url
@@ -73,7 +73,7 @@ class Status(commands.Cog):
         else:
             try:
                 user = await self.bot.fetch_user(user.id)
-                embed.add_field(name="Status:", value="<:cybork_offline:1228272024829431873> Offline", inline=False)
+                embed.add_field(name="Status:", value="<:olympus_offline:1228272024829431873> Offline", inline=False)
                 avatar_url = user.default_avatar.url
                 embed.set_thumbnail(url=avatar_url)
             except discord.NotFound:
@@ -153,6 +153,6 @@ class Status(commands.Cog):
 """
 @Author: Sonu Jana
     + Discord: me.sonu
-    + Community: https://discord.gg/odx (NothingHide Studio)
+    + Community: https://discord.gg/odx (Olympus Development)
     + for any queries reach out Community or DM me.
 """

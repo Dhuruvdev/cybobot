@@ -14,7 +14,7 @@ from typing import *
 from utils import *
 from utils.config import BotName, serverLink
 from utils import Paginator, DescriptionEmbedPaginator, FieldPagePaginator, TextPaginator
-from core import Cog, Cybork, Context
+from core import Cog, Olympus, Context
 from typing import Optional
 import aiosqlite 
 import asyncio
@@ -30,8 +30,8 @@ def datetime_to_seconds(thing: datetime.datetime):
     round(time.time()) +
     (current_time - thing.replace(tzinfo=None)).total_seconds())
 
-tick = "<:success:1424072640829722745>"
-cross = "<:error:1424072711671382076>"
+tick = "<:olympus_tick:1227866641027698792>"
+cross = "<:olympus_cross:1227866668152393789>"
 
 
 class RoleInfoView(View):
@@ -197,9 +197,9 @@ class Extra(commands.Cog):
       uptime_string = f"Up since {datetime.datetime.utcfromtimestamp(start_time).strftime('%Y-%m-%d %H:%M:%S')} UTC"
       uptime_duration_string = f"{uptime_timedelta.days} days, {uptime_timedelta.seconds // 3600} hours, {(uptime_timedelta.seconds // 60) % 60} minutes, {uptime_timedelta.seconds % 60} seconds"
 
-      embed = discord.Embed(title=f"Cybork Uptime", color=self.color)
-      embed.add_field(name="__UTC__", value=f"<:cybork_info:1227625594511163537> {uptime_string}\n\n", inline=False)
-      embed.add_field(name="__Online Duration__", value=f"<:cybork_duration:1251052632949395538> {uptime_duration_string}", inline=False)
+      embed = discord.Embed(title=f"Olympus Uptime", color=self.color)
+      embed.add_field(name="__UTC__", value=f"<:olympus_info:1227625594511163537> {uptime_string}\n\n", inline=False)
+      embed.add_field(name="__Online Duration__", value=f"<:olympus_duration:1251052632949395538> {uptime_duration_string}", inline=False)
       embed.set_footer(text=f"Requested by {ctx.author}", icon_url=pfp)
 
       await ctx.send(embed=embed)
@@ -229,7 +229,7 @@ class Extra(commands.Cog):
 
         embed.add_field(
             name="**__About__**",
-            value=f"**Name : ** {ctx.guild.name}\n**ID :** {ctx.guild.id}\n**Owner <:cybork_owner:1228227536207740989> :** {ctx.guild.owner} (<@{ctx.guild.owner_id}>)\n**Created At : ** {c_at}\n**Members :** {len(ctx.guild.members)}",
+            value=f"**Name : ** {ctx.guild.name}\n**ID :** {ctx.guild.id}\n**Owner <:olympus_owner:1228227536207740989> :** {ctx.guild.owner} (<@{ctx.guild.owner_id}>)\n**Created At : ** {c_at}\n**Members :** {len(ctx.guild.members)}",
             inline=False
         )
 
@@ -272,7 +272,7 @@ class Extra(commands.Cog):
 
         embed.add_field(
             name="**__Boost Status__**",
-            value=f"Level: {ctx.guild.premium_tier} [<:cybork_booster:1243448375328903199> {ctx.guild.premium_subscription_count} boosts]",
+            value=f"Level: {ctx.guild.premium_tier} [<:olympus_booster:1243448375328903199> {ctx.guild.premium_subscription_count} boosts]",
             inline=False
         )
 
@@ -404,7 +404,7 @@ class Extra(commands.Cog):
 **Name:** {member}
 **ID:** {member.id}
 **Nickname:** {nickk}
-**Bot?:** {'<:success:1424072640829722745> Yes' if member.bot else '<:error:1424072711671382076> No'}
+**Bot?:** {'<:olympus_tick:1227866641027698792> Yes' if member.bot else '<:olympus_cross:1227866668152393789> No'}
 **Badges:** {badges}
 **Account Created:** <t:{round(member.created_at.timestamp())}:R>
 **Server Joined:** {joinedat}
@@ -424,7 +424,7 @@ class Extra(commands.Cog):
       embed.add_field(
         name="__Extra__",
         value=
-        f"**Boosting:** {f'<t:{round(member.premium_since.timestamp())}:R>' if member in ctx.guild.premium_subscribers else 'None'}\n**Voice <:cybork_mic:1222790370216120382>:** {'None' if not member.voice else member.voice.channel.mention}",
+        f"**Boosting:** {f'<t:{round(member.premium_since.timestamp())}:R>' if member in ctx.guild.premium_subscribers else 'None'}\n**Voice <:olympus_mic:1222790370216120382>:** {'None' if not member.voice else member.voice.channel.mention}",
         inline=False)
     if member in ctx.guild.members:
       embed.add_field(name="__Key Permissions__",
@@ -489,7 +489,7 @@ class Extra(commands.Cog):
   @commands.cooldown(1, 3, commands.BucketType.user)
   async def boosts(self, ctx):
     await ctx.send(
-      embed=discord.Embed(title=f"<:cybork_booster:1243448375328903199> Boosts Count Of {ctx.guild.name}",
+      embed=discord.Embed(title=f"<:olympus_booster:1243448375328903199> Boosts Count Of {ctx.guild.name}",
                           description="**Total `%s` boosts**" %
                           (ctx.guild.premium_subscription_count),
                           color=self.color))
@@ -925,51 +925,21 @@ class Extra(commands.Cog):
   @blacklist_check()
   @commands.cooldown(1, 2, commands.BucketType.user)
   async def ping(self, ctx):
-    # region agent log
-    try:
-      import os as _os, json as _json, time as _time, uuid as _uuid
-      _dbg_path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(__file__))), "debug-a38472.log")
-      payload = {
-        "sessionId": "a38472",
-        "runId": "pre",
-        "hypothesisId": "H2",
-        "location": "cogs/commands/extra.py:ping",
-        "message": "ping command invoked",
-        "data": {
-          "ctxMessageId": int(getattr(getattr(ctx, "message", None), "id", 0) or 0),
-          "authorId": int(getattr(getattr(ctx, "author", None), "id", 0) or 0),
-          "channelId": int(getattr(getattr(ctx, "channel", None), "id", 0) or 0),
-          "guildId": int(getattr(getattr(ctx, "guild", None), "id", 0) or 0),
-        },
-        "timestamp": int(_time.time() * 1000),
-        "id": f"log_{int(_time.time()*1000)}_{_uuid.uuid4().hex[:8]}",
-      }
-      with open(_dbg_path, "a", encoding="utf-8") as f:
-        f.write(_json.dumps(payload, ensure_ascii=False) + "\n")
-    except Exception:
-      pass
-    # endregion
-
-    start_rtt = time.perf_counter()
-    ws_latency_ms = round(self.bot.latency * 1000, 2)
-    msg = await ctx.reply(f"🏓 Pong **{ws_latency_ms}ms**")
-    api_rtt_ms = round((time.perf_counter() - start_rtt) * 1000, 2)
+    msg = await ctx.reply(f"🏓 Pong **{round(self.bot.latency * 1000, 2)}ms**")
     
     db_latency = None
     try:
-      db_start = time.perf_counter()
       async with aiosqlite.connect("db/afk.db") as db:
-        cur = await db.execute("SELECT 1")
-        await cur.fetchone()
-        await cur.close()
-      db_latency = round((time.perf_counter() - db_start) * 1000, 2)
+        start_time = time.perf_counter()
+        await db.execute("SELECT 1")
+        end_time = time.perf_counter()
+        db_latency = (end_time - start_time) * 1000
+        db_latency = round(db_latency, 2)
     except Exception as e:
       print(f"Error measuring database latency: {e}")
       db_latency = "N/A"
 
-    await msg.edit(
-      content=f"🏓 Pong **{ws_latency_ms}ms** | API RTT: **{api_rtt_ms}ms** | Database: **{db_latency}ms**"
-    )
+    await msg.edit(content=f"🏓 Pong **{round(self.bot.latency * 1000, 2)}ms** | Database: **{db_latency}ms**")
 
 
 
@@ -1069,6 +1039,6 @@ class Extra(commands.Cog):
 """
 @Author: Sonu Jana
     + Discord: me.sonu
-    + Community: https://discord.gg/odx (NothingHide Studio)
+    + Community: https://discord.gg/odx (Olympus Development)
     + for any queries reach out support or DM me.
 """

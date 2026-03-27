@@ -15,7 +15,6 @@ from discord.ext import commands, tasks
 from colorama import Fore, Style, init
 import importlib
 import inspect
-import time
 
 init(autoreset=True)
 
@@ -23,7 +22,7 @@ extensions: List[str] = [
     "cogs"
 ]
 
-class Cybork(commands.AutoShardedBot):
+class Olympus(commands.AutoShardedBot):
 
     def __init__(self, *arg, **kwargs):
         intents = discord.Intents.all()
@@ -41,55 +40,8 @@ class Cybork(commands.AutoShardedBot):
                          sync_commands=True,
                          shard_count=2)
 
-        # Prevent duplicated responses when the same command gets invoked twice
-        # (e.g. accidental multi-instance, extension reload, or duplicate dispatch).
-        self.add_check(self._dedupe_command_check)
-        self._dedupe_db_path = "db/dedupe.db"
-        self._dedupe_ttl_ms = 60_000  # keep IDs for 60s
-        self._dedupe_last_cleanup_ms = 0
-
     async def setup_hook(self):
         await self.load_extensions() 
-
-    async def _dedupe_command_check(self, ctx: commands.Context) -> bool:
-        """
-        Global command check. Returns False if we've already processed this
-        message/interaction recently (shared via sqlite across local instances).
-        """
-        try:
-            # Prefer interaction ID for app commands; fallback to message ID.
-            interaction_id = getattr(getattr(ctx, "interaction", None), "id", None)
-            message_id = getattr(getattr(ctx, "message", None), "id", None)
-            key = interaction_id or message_id
-            if key is None:
-                return True
-
-            now_ms = int(time.time() * 1000)
-            async with aiosqlite.connect(self._dedupe_db_path) as db:
-                await db.execute(
-                    "CREATE TABLE IF NOT EXISTS dedupe (k TEXT PRIMARY KEY, ts INTEGER NOT NULL)"
-                )
-
-                # Periodic cleanup to keep DB small
-                if now_ms - self._dedupe_last_cleanup_ms > self._dedupe_ttl_ms:
-                    cutoff = now_ms - self._dedupe_ttl_ms
-                    await db.execute("DELETE FROM dedupe WHERE ts < ?", (cutoff,))
-                    self._dedupe_last_cleanup_ms = now_ms
-
-                cur = await db.execute(
-                    "INSERT OR IGNORE INTO dedupe (k, ts) VALUES (?, ?)",
-                    (str(int(key)), now_ms),
-                )
-                await db.commit()
-                inserted = getattr(cur, "rowcount", 0) == 1
-                try:
-                    await cur.close()
-                except Exception:
-                    pass
-                return inserted
-        except Exception:
-            # If dedupe fails, don't break commands.
-            return True
 
     async def load_extensions(self):
         for extension in extensions:
@@ -128,15 +80,6 @@ class Cybork(commands.AutoShardedBot):
             return msg
 
     async def get_prefix(self, message: discord.Message):
-        if message.author.id in OWNER_IDS:
-            if message.guild:
-                guild_id = message.guild.id
-                data = await getConfig(guild_id)
-                prefix = data["prefix"]
-                return commands.when_mentioned_or(prefix, '')(self, message)
-            else:
-                return commands.when_mentioned_or('$', '')(self, message)
-
         if message.guild:
             guild_id = message.guild.id
             async with aiosqlite.connect('db/np.db') as db:
@@ -182,5 +125,5 @@ class Cybork(commands.AutoShardedBot):
 
 def setup_bot():
     intents = discord.Intents.all()
-    bot = Cybork(intents=intents)
+    bot = Olympus(intents=intents)
     return bot

@@ -90,7 +90,7 @@ class TimeSelect(Select):
         if log_channel:
             embed = discord.Embed(
                 title="User Added to No Prefix",
-                description=f"**<:cyborkUser:1294654665895579721> User**: [{self.user}](https://discord.com/users/{self.user.id})\n**<:cyborkMention:1294654604998475856> User Mention**: {self.user.mention}\n**<:cyborkID:1294654633821863967> ID**: {self.user.id}\n\n**<:cyborkMod:1295601558985379852> Added By**: [{self.author.display_name}](https://discord.com/users/{self.author.id})\n<:cyborkTime:1294654567539277824> **Expiry Time**: {expiry_text}\n<:cyborkArrow:1297341001341599797> **Timestamp**: {expiry_timestamp}\n\n<a:premium:1204110058124873889> **Tier**: **{self.values[0].upper()}**",
+                description=f"**<:olympusUser:1294654665895579721> User**: [{self.user}](https://discord.com/users/{self.user.id})\n**<:olympusMention:1294654604998475856> User Mention**: {self.user.mention}\n**<:olympusID:1294654633821863967> ID**: {self.user.id}\n\n**<:olympusMod:1295601558985379852> Added By**: [{self.author.display_name}](https://discord.com/users/{self.author.id})\n<:olympusTime:1294654567539277824> **Expiry Time**: {expiry_text}\n<:olympusArrow:1297341001341599797> **Timestamp**: {expiry_timestamp}\n\n<a:premium:1204110058124873889> **Tier**: **{self.values[0].upper()}**",
                 color=0x000000
             )
             embed.set_thumbnail(url=self.user.avatar.url if self.user.avatar else self.user.default_avatar.url)
@@ -98,7 +98,7 @@ class TimeSelect(Select):
             
 
         
-        embed = discord.Embed(description=f"**Added Global No Prefix**:\n<:cyborkUser:1294654665895579721> **User**: **[{self.user}](https://discord.com/users/{self.user.id})**\n<:cyborkMention:1294654604998475856> **User Mention**: {self.user.mention}\n<:cyborkID:1294654633821863967> **User ID**: {self.user.id}\n\n__**Additional Info**__:\n<:cyborkMod:1295601558985379852> **Added By**: **[{self.author.display_name}](https://discord.com/users/{self.author.id})**\n<:cyborkTime:1294654567539277824> **Expiry Time:** {expiry_text}\n<:cyborkArrow:1297341001341599797> **Timestamp:** {expiry_timestamp}", color=0x000000)
+        embed = discord.Embed(description=f"**Added Global No Prefix**:\n<:olympusUser:1294654665895579721> **User**: **[{self.user}](https://discord.com/users/{self.user.id})**\n<:olympusMention:1294654604998475856> **User Mention**: {self.user.mention}\n<:olympusID:1294654633821863967> **User ID**: {self.user.id}\n\n__**Additional Info**__:\n<:olympusMod:1295601558985379852> **Added By**: **[{self.author.display_name}](https://discord.com/users/{self.author.id})**\n<:olympusTime:1294654567539277824> **Expiry Time:** {expiry_text}\n<:olympusArrow:1297341001341599797> **Timestamp:** {expiry_timestamp}", color=0x000000)
         embed.set_author(name="Added No Prefix", icon_url="https://cdn.discordapp.com/emojis/1222750301233090600.png")
         embed.set_footer(text="DM will be sent to the user in case No prefix is expired.")
         await interaction.response.edit_message(embed=embed, view=None)
@@ -182,10 +182,10 @@ class NoPrefix(commands.Cog):
                             embed_log = discord.Embed(
                                 title="No Prefix Expired",
                                 description=(
-                                    f"**<:cyborkUser:1294654665895579721> User**: [{user}](https://discord.com/users/{user.id})\n"
-                                    f"**<:cyborkMention:1294654604998475856> User Mention**: {user.mention}\n"
-                                    f"**<:cyborkID:1294654633821863967> ID**: {user.id}\n\n"
-                                    f"**<:cyborkMod:1295601558985379852> Removed By**: **[Cybork#9545](https://discord.com/users/1144179659735572640)**\n"
+                                    f"**<:olympusUser:1294654665895579721> User**: [{user}](https://discord.com/users/{user.id})\n"
+                                    f"**<:olympusMention:1294654604998475856> User Mention**: {user.mention}\n"
+                                    f"**<:olympusID:1294654633821863967> ID**: {user.id}\n\n"
+                                    f"**<:olympusMod:1295601558985379852> Removed By**: **[Olympus#9545](https://discord.com/users/1144179659735572640)**\n"
                                 ),
                                 color=0x000000
                             )
@@ -209,7 +209,7 @@ class NoPrefix(commands.Cog):
                         )
                         embed.set_author(name="No Prefix Expired", icon_url=user.avatar.url if user.avatar else user.default_avatar.url)
                         
-                        embed.set_footer(text="Cybork - No Prefix, Join support to regain access.")
+                        embed.set_footer(text="Olympus - No Prefix, Join support to regain access.")
                         support = Button(label='Support',
                     style=discord.ButtonStyle.link,
                     url=f'https://discord.gg/odx')
@@ -227,14 +227,11 @@ class NoPrefix(commands.Cog):
     async def before_expiry_check(self):
         await self.client.wait_until_ready()
 
-    @commands.group(name="np", invoke_without_command=True, help="Allows you to add someone to the no-prefix list")
+    @commands.group(name="np", help="Allows you to add someone to the no-prefix list (owner-only command)")
     @commands.check(is_owner_or_staff)
-    async def _np(self, ctx, user: discord.User = None):
+    async def _np(self, ctx):
         if ctx.invoked_subcommand is None:
-            if user:
-                await ctx.invoke(self.np_add, user=user)
-            else:
-                await ctx.reply("Invalid syntax. Please use: `$np add @user` or `$np remove @user`")
+            await ctx.send_help(ctx.command)
 
     @_np.command(name="list", help="List of no-prefix users")
     @commands.check(is_owner_or_staff)
@@ -267,7 +264,7 @@ class NoPrefix(commands.Cog):
             async with db.execute("SELECT id FROM np WHERE id = ?", (user.id,)) as cursor:
                 result = await cursor.fetchone()
             if result:
-                embed = discord.Embed(description=f"**{user}** is Already in No prefix list\n\n<:cyborkMod:1295601558985379852> **Requested By**: [{ctx.author.display_name}](https://discord.com/users/{ctx.author.id})\n", color=0x000000)
+                embed = discord.Embed(description=f"**{user}** is Already in No prefix list\n\n<:olympusMod:1295601558985379852> **Requested By**: [{ctx.author.display_name}](https://discord.com/users/{ctx.author.id})\n", color=0x000000)
                 embed.set_author(name="Error", icon_url="https://cdn.discordapp.com/emojis/1204106928675102770.png")
                 await ctx.reply(embed=embed)
                 return
@@ -284,7 +281,7 @@ class NoPrefix(commands.Cog):
             async with db.execute("SELECT id FROM np WHERE id = ?", (user.id,)) as cursor:
                 result = await cursor.fetchone()
             if not result:
-                embed = discord.Embed(description=f"**{user}** is Not in the No Prefix list\n\n<:cyborkMod:1295601558985379852> **Requested By**: [{ctx.author.display_name}](https://discord.com/users/{ctx.author.id})\n", color=0x000000)
+                embed = discord.Embed(description=f"**{user}** is Not in the No Prefix list\n\n<:olympusMod:1295601558985379852> **Requested By**: [{ctx.author.display_name}](https://discord.com/users/{ctx.author.id})\n", color=0x000000)
                 embed.set_author(name="Error", icon_url="https://cdn.discordapp.com/emojis/1204106928675102770.png")
                 await ctx.reply(embed=embed)
                 return
@@ -305,10 +302,10 @@ class NoPrefix(commands.Cog):
         
         embed = discord.Embed(
                 description=(
-                    f"**<:cyborkUser:1294654665895579721> User**: [{user}](https://discord.com/users/{user.id})\n"
-                    f"**<:cyborkMention:1294654604998475856> User Mention**: {user.mention}\n"
-                    f"**<:cyborkID:1294654633821863967> User ID**: {user.id}\n\n"
-                    f"**<:cyborkMod:1295601558985379852> Removed By**: [{ctx.author.display_name}](https://discord.com/users/{ctx.author.id})\n"
+                    f"**<:olympusUser:1294654665895579721> User**: [{user}](https://discord.com/users/{user.id})\n"
+                    f"**<:olympusMention:1294654604998475856> User Mention**: {user.mention}\n"
+                    f"**<:olympusID:1294654633821863967> User ID**: {user.id}\n\n"
+                    f"**<:olympusMod:1295601558985379852> Removed By**: [{ctx.author.display_name}](https://discord.com/users/{ctx.author.id})\n"
                 ),
             color=0x000000
         )
@@ -321,10 +318,10 @@ class NoPrefix(commands.Cog):
             embed_log = discord.Embed(
                 title="No Prefix Removed",
                 description=(
-                    f"**<:cyborkUser:1294654665895579721> User**: [{user}](https://discord.com/users/{user.id})\n"
-                    f"**<:cyborkMention:1294654604998475856> User Mention**: {user.mention}\n"
-                    f"**<:cyborkID:1294654633821863967> ID**: {user.id}\n\n"
-                    f"**<:cyborkMod:1295601558985379852> Removed By**: [{ctx.author.display_name}](https://discord.com/users/{ctx.author.id})\n"
+                    f"**<:olympusUser:1294654665895579721> User**: [{user}](https://discord.com/users/{user.id})\n"
+                    f"**<:olympusMention:1294654604998475856> User Mention**: {user.mention}\n"
+                    f"**<:olympusID:1294654633821863967> ID**: {user.id}\n\n"
+                    f"**<:olympusMod:1295601558985379852> Removed By**: [{ctx.author.display_name}](https://discord.com/users/{ctx.author.id})\n"
                 ),
                 color=0x000000
             )
@@ -346,7 +343,7 @@ class NoPrefix(commands.Cog):
                 embed = discord.Embed(
                     title="No Prefix Status",
                     description=f"**{user}** is Not in the No Prefix list\n\n"
-                                f"<:cyborkMod:1295601558985379852> **Requested By**: "
+                                f"<:olympusMod:1295601558985379852> **Requested By**: "
                                 f"[{ctx.author.display_name}](https://discord.com/users/{ctx.author.id})\n",
                     color=0x000000
                 )
@@ -365,9 +362,9 @@ class NoPrefix(commands.Cog):
             embed = discord.Embed(
                 title="No Prefix Status",
                 description=(
-                    f"**<:cyborkUser:1294654665895579721> User**: [{user}](https://discord.com/users/{user.id})\n"
-                    f"**<:cyborkID:1294654633821863967> User ID**: {user.id}\n\n"
-                    f"**<:cyborkTime:1294654567539277824> Expiry**: {expire_time} ({expire_timestamp})"
+                    f"**<:olympusUser:1294654665895579721> User**: [{user}](https://discord.com/users/{user.id})\n"
+                    f"**<:olympusID:1294654633821863967> User ID**: {user.id}\n\n"
+                    f"**<:olympusTime:1294654567539277824> Expiry**: {expire_time} ({expire_timestamp})"
                 ),
                 color=0x000000
             )
@@ -479,7 +476,7 @@ class NoPrefix(commands.Cog):
             await db.commit()
             
         embed = discord.Embed(
-                            title="<:cybork_giveaway:1243956246961459220> Congratulations you got 2 months No Prefix!",
+                            title="<:olympus_giveaway:1243956246961459220> Congratulations you got 2 months No Prefix!",
                             description=f"You've been credited 2 months of global No Prefix for boosting our Partnered Servers. You can now use my commands without prefix. If you wish to remove it, please reach out [Support Server](https://discord.gg/odx).",
                             color=0x000000
                         )

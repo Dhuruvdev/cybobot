@@ -6,7 +6,7 @@ from discord.ui import Button, View
 import wavelink
 from wavelink.enums import TrackSource
 from utils import Paginator, DescriptionEmbedPaginator
-from core import Cog, Cybork, Context
+from core import Cog, Olympus, Context
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import io
 import aiohttp
@@ -280,7 +280,7 @@ class MusicControlView(View):
 
 
 class Music(commands.Cog):
-    def __init__(self, client: Cybork):
+    def __init__(self, client: Olympus):
         self.client = client
         self.client.loop.create_task(self.connect_nodes())
         self.client.loop.create_task(self.monitor_inactivity())
@@ -321,7 +321,7 @@ class Music(commands.Cog):
                 try:
                     ended = discord.Embed(description="Bot has been disconnected due to inactivity (being idle in Voice Channel) for more than 2 minutes." , color=0xFF0000)
                     ended.set_author(name="Inactive Timeout", icon_url=self.client.user.avatar.url)
-                    ended.set_footer(text="Thanks for choosing Cybork!")
+                    ended.set_footer(text="Thanks for choosing Olympus!")
                     support = Button(label='Support',
                                  style=discord.ButtonStyle.link,
                         url=f'https://discord.gg/odx')
@@ -381,7 +381,7 @@ class Music(commands.Cog):
             #embed.set_author(name="Now Playing", icon_url="https://cdn.discordapp.com/emojis/1275556609958875218.gif")
             embed.add_field(name="Author", value=f"`{track.author}`")
             embed.add_field(name="Duration", value=f"`{duration}`")
-            embed.add_field(name="Source", value=f"[<:cybork_spotify:1247724797983719464> Listen on Spotify]({track.uri})" if "spotify" in track.source else f"[<:jiosaavn:1306976886047375430> Listen on JioSaavn]({track.uri})" if "jiosaavn" in track.source else f"[<:SoundCloud:1307002774738829413> Listen on SoundCloud]({track.uri})" if "soundcloud" in track.source else f"[<:youtube:1204225318295052371> Listen on YouTube]({track.uri})")
+            embed.add_field(name="Source", value=f"[<:olympus_spotify:1247724797983719464> Listen on Spotify]({track.uri})" if "spotify" in track.source else f"[<:jiosaavn:1306976886047375430> Listen on JioSaavn]({track.uri})" if "jiosaavn" in track.source else f"[<:SoundCloud:1307002774738829413> Listen on SoundCloud]({track.uri})" if "soundcloud" in track.source else f"[<:youtube:1204225318295052371> Listen on YouTube]({track.uri})")
             embed.set_image(url="attachment://player.png")
             embed.set_footer(text="Requested by " + (ctx.author.display_name if not autoplay else f"{ctx.author.display_name} (Autoplay Mode)"), icon_url=ctx.author.avatar.url if ctx.author.avatar else ctx.author.default_avatar.url)
 
@@ -981,6 +981,6 @@ class Music(commands.Cog):
 """
 @Author: Sonu Jana
     + Discord: me.sonu
-    + Community: https://discord.gg/odx (NothingHide Studio)
+    + Community: https://discord.gg/odx (Olympus Development)
     + for any queries reach out Community or DM me.
 """

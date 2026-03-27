@@ -4,7 +4,7 @@ from discord import app_commands, Interaction
 from difflib import get_close_matches
 from contextlib import suppress
 from core import Context
-from core.Cybork import Cybork
+from core.Olympus import Olympus
 from core.Cog import Cog
 from utils.Tools import getConfig
 from itertools import chain
@@ -16,7 +16,7 @@ from utils.config import serverLink
 from utils.Tools import *
 
 color = 0x000000
-client = Cybork()
+client = Olympus()
 
 class HelpCommand(commands.HelpCommand):
 
@@ -103,7 +103,7 @@ class HelpCommand(commands.HelpCommand):
     embed = discord.Embed(
       title="", color=0x000000)
 
-    embed.add_field(name="📜 __**General Info:**__", value= f"🔴 Server Prefix:  **{prefix}** \n🔴 Total Commands: **{len(set(self.context.bot.walk_commands()))}**\n🔴 Total Slash Commands: **{slash}**\n🔴 **Developer : [Tiwari Ji](https://discord.com/users/1070619070468214824)**\n🔴 **[Get Cybork](https://discord.com/oauth2/authorize?client_id=1144179659735572640&permissions=2113268958&scope=bot)** | **[Support](https://discord.com/invite/odx)**\n\n❓ __**How do you use me?**__\n>>> `{prefix}help <command/module>` to get more info regarding that command/module\nFor example: `{prefix}help antinuke`\n\n")
+    embed.add_field(name="📜 __**General Info:**__", value= f"🔴 Server Prefix:  **{prefix}** \n🔴 Total Commands: **{len(set(self.context.bot.walk_commands()))}**\n🔴 Total Slash Commands: **{slash}**\n🔴 **[Get Olympus](https://discord.com/oauth2/authorize?client_id=1144179659735572640&permissions=2113268958&scope=bot)** | **[Support](https://discord.com/invite/odx)**\n\n❓ __**How do you use me?**__\n>>> `{prefix}help <command/module>` to get more info regarding that command/module\nFor example: `{prefix}help antinuke`\n\n")
 
     embed.add_field(name="⭐ __**My Features**__", value=">>> **50+ Systems, including:**\n 🛡️ Security\n 🚨 Automoderation\n 🔧 Utility\n 🎵 Music\n 🛠️ Moderation\n 🧩 Customrole\n 🎉 Giveaway\n 🎙️ Voice\n 🎮 Games\n 👋 Welcomer\n 🪩 Autoreact & responder\n 📋 Autorole & Invc\n 🎭 Fun & AI Image Gen\n   And much more!...")
     embed.add_field(name="➡️ __**How to get help?**__", value=">>> ♨️ Use the Buttons, to swap the Pages\n♨️ Use the Menu to select all Help Pages, you want to display\n♨️ For any queries/help Contact the **[Support Team](https://discord.com/invite/odx).**")
@@ -136,16 +136,6 @@ class HelpCommand(commands.HelpCommand):
       await self.send_ignore_message(ctx, "command")
       return
     
-    try:
-      if not await command.can_run(ctx) and not getattr(command, 'hidden', False):
-          pass # If they can't run it, pretend it doesn't exist
-    except commands.CheckFailure:
-      # Specifically catch check failures (like is_owner) to hide owner commands
-      return await self.command_not_found(command.qualified_name)
-
-    if command.hidden and not await self.context.bot.is_owner(self.context.author):
-      return await self.command_not_found(command.qualified_name)
-      
     sonu = f">>> {command.help}" if command.help else '>>> No Help Provided...'
     embed = discord.Embed(
         description=
@@ -194,28 +184,15 @@ class HelpCommand(commands.HelpCommand):
         await self.send_ignore_message(ctx, "command")
         return
 
-    valid_commands = []
-    for cmd in group.commands:
-        if cmd.hidden and not await self.context.bot.is_owner(self.context.author):
-            continue
-        try:
-            if await cmd.can_run(ctx):
-                valid_commands.append(cmd)
-        except commands.CheckFailure:
-            continue
-
-    if not valid_commands:
-        return await self.command_not_found(group.qualified_name)
-
     entries = [
         (
             f"➜ `{self.context.prefix}{cmd.qualified_name}`\n",
             f"{cmd.short_doc if cmd.short_doc else ''}\n\u200b"
         )
-        for cmd in valid_commands
+        for cmd in group.commands
     ]
 
-    count = len(valid_commands)
+    count = len(group.commands)
 
     embeds = FieldPagePaginator(
         entries=entries,
@@ -240,24 +217,14 @@ class HelpCommand(commands.HelpCommand):
       return
 
 
-    valid_commands = []
-    for cmd in cog.get_commands():
-        if cmd.hidden and not await self.context.bot.is_owner(self.context.author):
-            continue
-        try:
-            if await cmd.can_run(ctx):
-                valid_commands.append(cmd)
-        except commands.CheckFailure:
-            continue
-
     entries = [(
       f"➜ `{self.context.prefix}{cmd.qualified_name}`",
       f"{cmd.short_doc if cmd.short_doc else ''}"
       f"\n\u200b",
-    ) for cmd in valid_commands]
+    ) for cmd in cog.get_commands()]
     embeds = FieldPagePaginator(
       entries=entries,
-      title=f"{cog.qualified_name.title()} ({len(valid_commands)})",
+      title=f"{cog.qualified_name.title()} ({len(cog.get_commands())})",
       description="< > Duty | [ ] Optional\n\n",
       color=color,
       per_page=4).get_pages()
@@ -267,7 +234,7 @@ class HelpCommand(commands.HelpCommand):
 
 class Help(Cog, name="help"):
 
-  def __init__(self, client: Cybork):
+  def __init__(self, client: Olympus):
     self._original_help_command = client.help_command
     attributes = {
       'name':

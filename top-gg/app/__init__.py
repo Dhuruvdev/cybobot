@@ -7,7 +7,7 @@ import pytz
 
 app = Quart(__name__)
 
-BOT_TOKEN = "MTM3OTcxNTkwNDI4NzQxMjMxNQ.GjEQSZ.k_QnYbtNCC_ul_ramCmGwRIasAJ-BQlXeZlNN0"
+BOT_TOKEN = "YOUR-BOT-TOKEN"
 
 @app.before_serving
 async def setup_database():
@@ -24,7 +24,7 @@ async def setup_database():
 
 @app.route('/')
 async def index():
-    return {'webhook': 'cybork'}
+    return {'webhook': 'olympus'}
 
 async def get_user_avatar(user_id):
     url = f"https://discord.com/api/v10/users/{user_id}"
@@ -104,18 +104,18 @@ async def topgg():
     footer_time = footer_time_india.strftime('%d/%m/%Y %I:%M %p')
 
     webhook_data = {
-        "username": "Cybork",
+        "username": "Olympus",
         "content": f"<@{user_id}> voted for <@1144179659735572640>!",
         "embeds": [
             {
-                "description": "**[Voted Cybork](https://top.gg/bot/1144179659735572640)**\n💖 Thank you for voting for Cybork on Top.gg, your support means everything to us!\n",
+                "description": "**[Voted Olympus](https://top.gg/bot/1144179659735572640)**\n💖 Thank you for voting for Olympus on Top.gg, your support means everything to us!\n",
                 "fields": [
                     {"name": "⏰ Time left to vote again:", "value": f"<t:{int(timestamp)}:R>\n‎ \n", "inline": True},
                     {"name": "📊 Total votes:", "value": f"{total_votes}", "inline": True},
                     {"name": "🏆 Current Streak:", "value": f"{streak}", "inline": True},
                 ],
                 "footer": {
-                    "text": f"Voter ID: {user_id} | NothingHide Studio™ | {footer_time}",
+                    "text": f"Voter ID: {user_id} | Olympus Development™ | {footer_time}",
                     "icon_url": "https://cdn.discordapp.com/icons/699587669059174461/f689b4366447d5a23eda8d0ec749c1ba.png?size=1024"
                 },
                 "thumbnail": {

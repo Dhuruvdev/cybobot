@@ -42,7 +42,7 @@ class Unwhitelist(commands.Cog):
 
         is_owner = ctx.author.id == ctx.guild.owner_id
         if not is_owner and not check:
-            embed = discord.Embed(title="<:error:1424072711671382076> Access Denied",
+            embed = discord.Embed(title="<:olympus_cross:1227866668152393789> Access Denied",
                 color=0x000000,
                 description="Only Server Owner or Extra Owner can Run this Command!"
             )
@@ -52,7 +52,7 @@ class Unwhitelist(commands.Cog):
             embed = discord.Embed(
                 color=0x000000,
                 description=(
-                    f"**{ctx.guild.name} Security Settings <:cybork_mod:1222789854987812964>\n"
+                    f"**{ctx.guild.name} Security Settings <:olympus_mod:1222789854987812964>\n"
                     "Ohh NO! looks like your server doesn't enabled security\n\n"
                     "Current Status : <:disabled:1204107662392827904>\n\n"
                     "To enable use `antinuke enable` **"
@@ -76,7 +76,7 @@ class Unwhitelist(commands.Cog):
             data = await cursor.fetchone()
 
         if not data:
-            embed = discord.Embed(title="<:error:1424072711671382076> Error",
+            embed = discord.Embed(title="<:olympus_cross:1227866668152393789> Error",
                 color=0x000000,
                 description=f"<@{member.id}> is not a whitelisted member."
             )
@@ -88,7 +88,7 @@ class Unwhitelist(commands.Cog):
         )
         await self.db.commit()
 
-        embed = discord.Embed(title="<:success:1424072640829722745> Success",
+        embed = discord.Embed(title="<:olympus_tick:1227866641027698792> Success",
             color=0x000000,
             description=f"User <@!{member.id}> has been removed from the whitelist."
         )
@@ -98,6 +98,6 @@ class Unwhitelist(commands.Cog):
 """
 @Author: Sonu Jana
     + Discord: me.sonu
-    + Community: https://discord.gg/odx (NothingHide Studio)
+    + Community: https://discord.gg/odx (Olympus Development)
     + for any queries reach out Community or DM me.
 """

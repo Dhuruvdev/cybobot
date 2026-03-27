@@ -1,5 +1,5 @@
 from __future__ import annotations
-from core import Cybork
+from core import Olympus
 from colorama import Fore, Style, init
 
 
@@ -62,19 +62,19 @@ from .events.autoreact import AutoReactListener
 #from .events.topgg import TopGG
 
 ########-------HELP-------########
-from .cybork.antinuke import _antinuke
-from .cybork.extra import _extra
-from .cybork.general import _general
-from .cybork.automod import _automod 
-from .cybork.moderation import _moderation
-from .cybork.music import _music
-from .cybork.fun import _fun
-from .cybork.games import _games
-from .cybork.ignore import _ignore
-from .cybork.server import _server
-from .cybork.voice import _voice 
-from .cybork.welcome import _welcome 
-from .cybork.giveaway import _giveaway
+from .olympus.antinuke import _antinuke
+from .olympus.extra import _extra
+from .olympus.general import _general
+from .olympus.automod import _automod 
+from .olympus.moderation import _moderation
+from .olympus.music import _music
+from .olympus.fun import _fun
+from .olympus.games import _games
+from .olympus.ignore import _ignore
+from .olympus.server import _server
+from .olympus.voice import _voice 
+from .olympus.welcome import _welcome 
+from .olympus.giveaway import _giveaway
 
 
 #########ANTINUKE#########
@@ -131,24 +131,7 @@ from .moderation.topcheck import TopCheck
 from .moderation.snipe import Snipe
 
 
-async def setup(bot: Cybork):
-  # region agent log
-  # Guard against accidental duplicate cog registration (which can cause duplicated
-  # command handlers / duplicated responses). We wrap add_cog once for this setup.
-  _orig_add_cog = bot.add_cog
-
-  async def _add_cog_once(cog, *args, **kwargs):
-    try:
-      name = getattr(cog, "__cog_name__", cog.__class__.__name__)
-      if bot.get_cog(name) is not None:
-        return
-    except Exception:
-      pass
-    return await _orig_add_cog(cog, *args, **kwargs)
-
-  bot.add_cog = _add_cog_once
-  # endregion
-
+async def setup(bot: Olympus):
   cogs_to_load = [
         Help, General, Moderation, Automod, Welcomer, Fun, Games, Extra,
         Voice, Owner, Customrole, afk, Embed, Media, Ignore,

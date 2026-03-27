@@ -4,13 +4,13 @@ import aiosqlite
 import asyncio
 import logging
 from discord.ext import commands
-from core import Cybork, Cog
+from core import Olympus, Cog
 
 DATABASE_PATH = 'db/autorole.db'
 logger = logging.getLogger(__name__)
 
 class Autorole2(Cog):
-    def __init__(self, bot: Cybork):
+    def __init__(self, bot: Olympus):
         self.bot = bot
         self.headers = {"Authorization": f"Bot {self.bot.http.token}"}
 
@@ -41,7 +41,7 @@ class Autorole2(Cog):
             role = member.guild.get_role(role_id)
             if role:
                 try:
-                    await member.add_roles(role, reason="Cybork Autoroles")
+                    await member.add_roles(role, reason="Olympus Autoroles")
                 except discord.Forbidden:
                     print(f"Bot lacks permissions to add role in a guild during Autorole Event .")
                 except discord.HTTPException as e:
@@ -51,11 +51,11 @@ class Autorole2(Cog):
                             retry_after = float(retry_after)
                             print(f"(Autorole) Rate limit encountered. Retrying after {retry_after} seconds.")
                             await asyncio.sleep(retry_after)
-                            await member.add_roles(role, reason="Cybork Autoroles")
+                            await member.add_roles(role, reason="Olympus Autoroles")
                 except discord.errors.RateLimited as e:
                     print(f"Rate limit encountered: {e}. Retrying in {e.retry_after} seconds.")
                     await asyncio.sleep(e.retry_after)
-                    await member.add_roles(role, reason="Cybork Autoroles")
+                    await member.add_roles(role, reason="Olympus Autoroles")
                 except Exception as e:
                     logger.error(f"Unexpected error in Autorole: {e}")
 

@@ -1,7 +1,7 @@
 import discord
 from discord.ext import commands
 import os
-from core import Cog, Cybork, Context
+from core import Cog, Olympus, Context
 import games as games
 from utils.Tools import *
 from games import button_games as btn
@@ -11,9 +11,9 @@ import asyncio
 
 
 class Games(Cog):
-    """Cybork Games"""
+    """Olympus Games"""
 
-    def __init__(self, client: Cybork):
+    def __init__(self, client: Olympus):
         self.client = client
 
 
@@ -188,6 +188,6 @@ class Games(Cog):
 """
 @Author: Sonu Jana
     + Discord: me.sonu
-    + Community: https://discord.gg/odx (NothingHide Studio)
+    + Community: https://discord.gg/odx (Olympus Development)
     + for any queries reach out Community or DM me.
 """

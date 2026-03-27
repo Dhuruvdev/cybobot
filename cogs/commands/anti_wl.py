@@ -70,7 +70,7 @@ class Whitelist(commands.Cog):
 
         is_owner = ctx.author.id == ctx.guild.owner_id
         if not is_owner and not check:
-            embed = discord.Embed(title="<:error:1424072711671382076> Access Denied",
+            embed = discord.Embed(title="<:olympus_cross:1227866668152393789> Access Denied",
                 color=0x000000,
                 description="Only Server Owner or Extra Owner can Run this Command!"
             )
@@ -80,7 +80,7 @@ class Whitelist(commands.Cog):
             embed = discord.Embed(
                 color=0x000000,
                 description=(
-                    f"**{ctx.guild.name} Security Settings <:cybork_mod:1222789854987812964>\n"
+                    f"**{ctx.guild.name} Security Settings <:olympus_mod:1222789854987812964>\n"
                     "Ohh No! looks like your server doesn't enabled Antinuke\n\n"
                     "Current Status : <:disabled:1204107662392827904>\n\n"
                     f"To enable use `{prefix}antinuke enable` **"
@@ -106,7 +106,7 @@ class Whitelist(commands.Cog):
             data = await cursor.fetchone()
 
         if data:
-            embed = discord.Embed(title="<:error:1424072711671382076> Error",
+            embed = discord.Embed(title="<:olympus_cross:1227866668152393789> Error",
                 color=0x000000,
                 description=f"<@{member.id}> is already a whitelisted member, **Unwhitelist** the user and try again."
             )
@@ -166,7 +166,7 @@ class Whitelist(commands.Cog):
         embed.add_field(name="**Executor**", value=f"<@!{ctx.author.id}>", inline=True)
         embed.add_field(name="**Target**", value=f"<@!{member.id}>", inline=True)
         embed.set_thumbnail(url=self.bot.user.avatar.url)
-        embed.set_footer(text=f"Developed by NothingHide Studio™")
+        embed.set_footer(text=f"Developed by Olympus Development™")
 
         msg = await ctx.send(embed=embed, view=view)
 
@@ -208,7 +208,7 @@ class Whitelist(commands.Cog):
                 embed.add_field(name="**Executor**", value=f"<@!{ctx.author.id}>", inline=True)
                 embed.add_field(name="**Target**", value=f"<@!{member.id}>", inline=True)
                 embed.set_thumbnail(url=self.bot.user.avatar.url)
-                embed.set_footer(text=f"Developed by NothingHide Studio™")
+                embed.set_footer(text=f"Developed by Olympus Development™")
 
                 await interaction.response.edit_message(embed=embed, view=None)
             else:
@@ -252,7 +252,7 @@ class Whitelist(commands.Cog):
                 embed.add_field(name="**Executor**", value=f"<@!{ctx.author.id}>", inline=True)
                 embed.add_field(name="**Target**", value=f"<@!{member.id}>", inline=True)
                 embed.set_thumbnail(url=self.bot.user.avatar.url)
-                embed.set_footer(text=f"Developed by NothingHide Studio™")
+                embed.set_footer(text=f"Developed by Olympus Development™")
 
                 await interaction.response.edit_message(embed=embed, view=None)
         except TimeoutError:
@@ -290,7 +290,7 @@ class Whitelist(commands.Cog):
 
         is_owner = ctx.author.id == ctx.guild.owner_id
         if not is_owner and not check:
-            embed = discord.Embed(title="<:error:1424072711671382076> Access Denied",
+            embed = discord.Embed(title="<:olympus_cross:1227866668152393789> Access Denied",
                 color=0x000000,
                 description="Only Server Owner or Extra Owner can Run this Command!"
             )
@@ -300,7 +300,7 @@ class Whitelist(commands.Cog):
             embed = discord.Embed(
                 color=0x000000,
                 description=(
-                    f"**{ctx.guild.name} security settings <:cybork_mod:1222789854987812964>\n"
+                    f"**{ctx.guild.name} security settings <:olympus_mod:1222789854987812964>\n"
                     "Ohh NO! looks like your server doesn't enabled security\n\n"
                     "Current Status : <:disabled:1204107662392827904>\n\n"
                     f"To enable use `{pre}antinuke enable` **"
@@ -316,7 +316,7 @@ class Whitelist(commands.Cog):
             data = await cursor.fetchall()
 
         if not data:
-            embed = discord.Embed(title="<:error:1424072711671382076> Error",
+            embed = discord.Embed(title="<:olympus_cross:1227866668152393789> Error",
                 color=0x000000,
                 description="No whitelisted users found."
             )
@@ -364,7 +364,7 @@ class Whitelist(commands.Cog):
 
         is_owner = ctx.author.id == ctx.guild.owner_id
         if not is_owner and not check:
-            embed = discord.Embed(title="<:error:1424072711671382076> Access Denied",
+            embed = discord.Embed(title="<:olympus_cross:1227866668152393789> Access Denied",
                 color=0x000000,
                 description="Only Server Owner or Extra Owner can Run this Command!"
             )
@@ -374,7 +374,7 @@ class Whitelist(commands.Cog):
             embed = discord.Embed(
                 color=0x000000,
                 description=(
-                    f"**{ctx.guild.name} Security Settings <:cybork_mod:1222789854987812964>\n"
+                    f"**{ctx.guild.name} Security Settings <:olympus_mod:1222789854987812964>\n"
                     "Ohh NO! looks like your server doesn't enabled security\n\n"
                     "Current Status : <:disabled:1204107662392827904>\n\n"
                     f"To enable use `{pre}antinuke enable` **"
@@ -390,7 +390,7 @@ class Whitelist(commands.Cog):
 
 
         if not data:
-            embed = discord.Embed(title="<:error:1424072711671382076> Error",
+            embed = discord.Embed(title="<:olympus_cross:1227866668152393789> Error",
                 color=0x000000,
                 description="No whitelisted users found."
             )
@@ -398,7 +398,7 @@ class Whitelist(commands.Cog):
 
         await self.db.execute("DELETE FROM whitelisted_users WHERE guild_id = ?", (ctx.guild.id,))
         await self.db.commit()
-        embed = discord.Embed(title="<:success:1424072640829722745> Success",
+        embed = discord.Embed(title="<:olympus_tick:1227866641027698792> Success",
             color=0x000000,
             description=f"Removed all whitelisted members from {ctx.guild.name}"
         )
@@ -407,6 +407,6 @@ class Whitelist(commands.Cog):
 """
 @Author: Sonu Jana
     + Discord: me.sonu
-    + Community: https://discord.gg/odx (NothingHide Studio)
+    + Community: https://discord.gg/odx (Olympus Development)
     + for any queries reach out Community or DM me.
 """

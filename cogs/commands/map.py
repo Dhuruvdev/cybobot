@@ -26,7 +26,7 @@ class MapView(ui.View):
     def get_coordinates(self, location):
         
         try:
-            headers = {'User-Agent': 'Cybork Bot (https://olyumpus.vercel.app)'}
+            headers = {'User-Agent': 'Olympus Bot (https://olyumpus.vercel.app)'}
             response = requests.get(f'https://nominatim.openstreetmap.org/search?q={location}&format=json', headers=headers)
             response.raise_for_status()
             data = response.json()[0]
@@ -51,7 +51,7 @@ class MapView(ui.View):
         embed.add_field(name="📏  Map Size", value=f"➜  {self.map_size}")
         embed.add_field(name="📍 Current Coordinates", value=f"➜  {self.latitude}, {self.longitude}")
         embed.set_image(url=self.map_url)
-        embed.set_footer(text="Made by NothingHide Studio™")
+        embed.set_footer(text="Made by Olympus Development™")
         try:
             await interaction.message.edit(embed=embed, view=self)
         except Exception as e:
@@ -67,7 +67,7 @@ class MapView(ui.View):
             return False
         return True
 
-    @discord.ui.button(label="", emoji="<:cybork_arrowLeft:1257731273938571305>", style=ButtonStyle.secondary)
+    @discord.ui.button(label="", emoji="<:olympus_arrowLeft:1257731273938571305>", style=ButtonStyle.secondary)
     async def move_left(self, interaction: discord.Interaction, button: ui.Button):
         if self.longitude is not None:
             self.longitude -= 0.01
@@ -75,7 +75,7 @@ class MapView(ui.View):
             await self.update_embed(interaction)
             await interaction.response.send_message(embed=discord.Embed(description="Moved left."), ephemeral=True)
     
-    @discord.ui.button(label="",  emoji="<:cybork_arrowUp:1257731370814537831>", style=ButtonStyle.secondary)
+    @discord.ui.button(label="",  emoji="<:olympus_arrowUp:1257731370814537831>", style=ButtonStyle.secondary)
     async def move_up(self, interaction: discord.Interaction, button: ui.Button):
         if self.latitude is not None:
             self.latitude += 0.01
@@ -83,7 +83,7 @@ class MapView(ui.View):
             await self.update_embed(interaction)
             await interaction.response.send_message(embed=discord.Embed(description="Moved up."), ephemeral=True)
 
-    @discord.ui.button(label="", emoji="<:cybork_bin:1254336650075701308>", style=ButtonStyle.danger)
+    @discord.ui.button(label="", emoji="<:olympus_bin:1254336650075701308>", style=ButtonStyle.danger)
     async def delete_embed(self, interaction: discord.Interaction, button: ui.Button):
         try:
             await interaction.message.delete()
@@ -91,7 +91,7 @@ class MapView(ui.View):
             await interaction.response.send_message(f"Error deleting message: {e}", ephemeral=True)
 
 
-    @discord.ui.button(label="", emoji="<:cybork_arrowDown:1257731390770909335>", style=ButtonStyle.secondary)
+    @discord.ui.button(label="", emoji="<:olympus_arrowDown:1257731390770909335>", style=ButtonStyle.secondary)
     async def move_down(self, interaction: discord.Interaction, button: ui.Button):
         if self.latitude is not None:
             self.latitude -= 0.01
@@ -99,7 +99,7 @@ class MapView(ui.View):
             await self.update_embed(interaction)
             await interaction.response.send_message(embed=discord.Embed(description="Moved down."), ephemeral=True)
 
-    @discord.ui.button(label="", emoji="<:cybork_arrowRight:1257731310936391701>", style=ButtonStyle.secondary)
+    @discord.ui.button(label="", emoji="<:olympus_arrowRight:1257731310936391701>", style=ButtonStyle.secondary)
     async def move_right(self, interaction: discord.Interaction, button: ui.Button):
         if self.longitude is not None:
             self.longitude += 0.01
@@ -235,6 +235,6 @@ class Map(commands.Cog):
     """
     @Author: Sonu Jana
         + Discord: me.sonu
-        + Community: https://discord.gg/odx (NothingHide Studio)
+        + Community: https://discord.gg/odx (Olympus Development)
         + for any queries reach out Community or DM me.
     """

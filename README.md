@@ -2,7 +2,7 @@
  <br>
   <a href="https://github.com/sonujana26"><img src="https://cdn.discordapp.com/avatars/1144179659735572640/7af45040da87480e78a2424691753f4d.png?size=128"></a>
   <br>
-  Cybork the Ultimate Discord Bot
+  Olympus the Ultimate Discord Bot
   <br>
 </h1>
 I've decided to make this repo public again!!
@@ -42,11 +42,11 @@ I've decided to make this repo public again!!
   <a href="#credits">Credits</a>
 </p>
 
-## 🔗 [Invite the Public Bot (Cybork) by clicking here!](https://discord.com/oauth2/authorize?client_id=1144179659735572640&permissions=2113268958&scope=bot)
+## 🔗 [Invite the Public Bot (Olympus) by clicking here!](https://discord.com/oauth2/authorize?client_id=1144179659735572640&permissions=2113268958&scope=bot)
 
 ## About
 
-Cybork is a powerful, easy-to-use Discord bot designed to enhance your server experience with an extensive suite of features. Built with advanced security, automoderation, moderation, music systems, welcoming features, and more at its core, Cybork ensures your community stays safe and well-managed, giving you peace of mind and control.
+Olympus is a powerful, easy-to-use Discord bot designed to enhance your server experience with an extensive suite of features. Built with advanced security, automoderation, moderation, music systems, welcoming features, and more at its core, Olympus ensures your community stays safe and well-managed, giving you peace of mind and control.
 
 ## Features
 
@@ -70,7 +70,7 @@ Cybork is a powerful, easy-to-use Discord bot designed to enhance your server ex
 
 1. First, clone the repository:  
    ```bash
-   git clone https://github.com/sonujana26/cybork-bot
+   git clone https://github.com/sonujana26/olympus-bot
    ```
 2. After cloning, run the bot:
    ```bash
@@ -82,20 +82,20 @@ Cybork is a powerful, easy-to-use Discord bot designed to enhance your server ex
    ```env
    TOKEN=YOUR_BOT_TOKEN_HERE
    ```
-   • Replace the Owner ID(s) [here](https://github.com/sonujana26/cybork-bot/blob/main/utils/config.py#L7) (in `utils/config.py`).
+   • Replace the Owner ID(s) [here](https://github.com/sonujana26/olympus-bot/blob/main/utils/config.py#L7) (in `utils/config.py`).
 2. **Prefix:**
    Default Prefix: `$`
-   > You can change prefix **[here](https://github.com/sonujana26/cybork-bot/blob/main/utils/Tools.py#L84)**.
+   > You can change prefix **[here](https://github.com/sonujana26/olympus-bot/blob/main/utils/Tools.py#L84)**.
    
 4. **For Music:**  
    A public Lavalink is used, get a list of more public lavalinks available [here](https://lavalinks-list.vercel.app/). For better audio quality, it is recommended to set up your private Lavalink v4.  
-   > Update your Lavalink URL, password, and other configurations [by clicking here](https://github.com/sonujana26/cybork-bot/blob/main/cogs/commands/music.py#L339).
+   > Update your Lavalink URL, password, and other configurations [by clicking here](https://github.com/sonujana26/olympus-bot/blob/main/cogs/commands/music.py#L339).
 - If you are using your private lavalink & have youtube plugin enabled/working but the Spotify plugin is not working, than you can Uncomment Lines `(445 - 452)` in `(cogs/commands/music.py)`, this will convert a Spotify track to YouTube Track.
 
 5. **Logging & Notifications:**  
-   - **Command Logs:** Get a channel webhook URL and update it [here](https://github.com/sonujana26/cybork-bot/blob/main/main.py#L75) (in `main.py`).  
-   - **Guild Joins:** Add the channel ID [here](https://github.com/sonujana26/cybork-bot/blob/main/cogs/events/on_guild.py#L25) (in `cogs/events/on_guild.py`).  
-   - **Guild Leaves:** Add the channel ID [here](https://github.com/sonujana26/cybork-bot/blob/main/cogs/events/on_guild.py#L109) (in `cogs/events/on_guild.py`).
+   - **Command Logs:** Get a channel webhook URL and update it [here](https://github.com/sonujana26/olympus-bot/blob/main/main.py#L75) (in `main.py`).  
+   - **Guild Joins:** Add the channel ID [here](https://github.com/sonujana26/olympus-bot/blob/main/cogs/events/on_guild.py#L25) (in `cogs/events/on_guild.py`).  
+   - **Guild Leaves:** Add the channel ID [here](https://github.com/sonujana26/olympus-bot/blob/main/cogs/events/on_guild.py#L109) (in `cogs/events/on_guild.py`).
 
 6. **No Prefix Commands:**  
    There are several `np` commands like `np add`, `np remove`, `auto np add`, `auto np remove`, `auto np role`, etc. Check and modify them as needed in `cogs/commands/np.py`.
@@ -104,7 +104,7 @@ Cybork is a powerful, easy-to-use Discord bot designed to enhance your server ex
    Unfortunately, there is no centralized setup for emojis & embed colors. You need to manually update emojis in all files where they are used.
 
 ## License
-This source code is protected under a custom Cybork License.
+This source code is protected under a custom Olympus License.
 
 > 🚫 No commercial use  
 > 🚫 No redistribution  

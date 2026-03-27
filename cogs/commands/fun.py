@@ -8,7 +8,7 @@ import os
 from discord.ext import commands
 from random import randint
 from utils.Tools import *
-from core import Cog, Cybork, Context
+from core import Cog, Olympus, Context
 from utils.config import *
 from pathlib import Path
 import json
@@ -343,7 +343,7 @@ class Fun(commands.Cog):
           )
 
           embed.set_footer(
-            text=f'Made by NothingHide Studio™',
+            text=f'Made by Olympus Development™',
             icon_url=self.bot.user.avatar
           )
 
@@ -404,7 +404,7 @@ class Fun(commands.Cog):
   async def fake_ban(self, ctx, user: discord.Member):
     embed = discord.Embed(
       title="Successfully Banned!",
-      description=f"<:success:1424072640829722745> | {user.mention} has been successfully banned",
+      description=f"<:olympus_tick:1227866641027698792> | {user.mention} has been successfully banned",
       color=0x000000
     )
     embed.set_footer(
@@ -683,6 +683,6 @@ class Fun(commands.Cog):
 """
 @Author: Sonu Jana
     + Discord: me.sonu
-    + Community: https://discord.gg/odx (NothingHide Studio)
+    + Community: https://discord.gg/odx (Olympus Development)
     + for any queries reach out Community or DM me.
 """

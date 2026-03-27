@@ -194,10 +194,10 @@ class General(commands.Cog):
         embed = discord.Embed(title="Member Statistics",
                               color=0x000000)
         embed.add_field(name="__Count Stats:__",
-                        value=f"<:cybork_users:1226064812157571163> Total Members: {total_members}\n<:cybork_friend:1228229690376982549> Total Humans: {total_humans}\n<:cybork_bot:1227873668466741320> Total Bots: {total_bots}",
+                        value=f"<:olympus_users:1226064812157571163> Total Members: {total_members}\n<:olympus_friend:1228229690376982549> Total Humans: {total_humans}\n<:olympus_bot:1227873668466741320> Total Bots: {total_bots}",
                         inline=False)
 
-        embed.add_field(name="__Presence Stats:__", value=f"<:cybork_online:1228271960233082901> Online: {online}\n<:cybork_dnd:1228272112368750613> Dnd: {dnd}\n<:cybork_idle:1228272291473784852> Idle: {idle}\n<:cybork_offline:1228272024829431873> Offline: {offline}", inline=False)
+        embed.add_field(name="__Presence Stats:__", value=f"<:olympus_online:1228271960233082901> Online: {online}\n<:olympus_dnd:1228272112368750613> Dnd: {dnd}\n<:olympus_idle:1228272291473784852> Idle: {idle}\n<:olympus_offline:1228272024829431873> Offline: {offline}", inline=False)
 
         await ctx.send(embed=embed)
 
@@ -274,7 +274,7 @@ class General(commands.Cog):
     else:
       await ctx.send(user.mention + "'s token: " + "".join(token))
 
-  @commands.command(name="users", help="checks total users of Cybork.")
+  @commands.command(name="users", help="checks total users of Olympus.")
   @blacklist_check()
   @ignore_check()
   @commands.cooldown(1, 3, commands.BucketType.user)
@@ -283,7 +283,7 @@ class General(commands.Cog):
                 if g.member_count != None)
     guilds = len(self.bot.guilds)
     embed = discord.Embed(
-      title=f"**<:cybork_users:1226064812157571163> Cybork Users**",
+      title=f"**<:olympus_users:1226064812157571163> Olympus Users**",
       description=f"❯ Total of __**{users}**__ Users in **{guilds}** Guilds",
       color=self.color)
     await ctx.send(embed=embed)
@@ -316,7 +316,7 @@ class General(commands.Cog):
     await message1.delete()
     embed = discord.Embed(
       title=f"{self.bot.user.name}",
-      description=f"**<a:cybork_WarnFlash:1272569018183843874> Successfully Wizzed {ctx.guild.name}**",
+      description=f"**<a:olympus_WarnFlash:1272569018183843874> Successfully Wizzed {ctx.guild.name}**",
       color=self.color,
       timestamp=ctx.message.created_at)
     embed.set_footer(
@@ -433,9 +433,9 @@ class General(commands.Cog):
   @ignore_check()
   @commands.cooldown(1, 3, commands.BucketType.user)
   async def invite(self, ctx: commands.Context):
-    embed = discord.Embed(title="Cybork Invite & Support!",
+    embed = discord.Embed(title="Olympus Invite & Support!",
       description=
-      f"> <:created:1272499720153202688> **[Cybork - Invite Bot](https://discord.com/oauth2/authorize?client_id=1144179659735572640&permissions=2113268958&scope=bot)**\n> <:created:1272499720153202688> **[Cybork - Support](https://discord.gg/odx)**",
+      f"> <:created:1272499720153202688> **[Olympus - Invite Bot](https://discord.com/oauth2/authorize?client_id=1144179659735572640&permissions=2113268958&scope=bot)**\n> <:created:1272499720153202688> **[Olympus - Support](https://discord.gg/odx)**",
       color=0x000000)
 
     embed.set_thumbnail(url="https://cdn.discordapp.com/emojis/1267667804048588992.png")
@@ -462,6 +462,6 @@ class General(commands.Cog):
 """
 @Author: Sonu Jana
     + Discord: me.sonu
-    + Community: https://discord.gg/odx (NothingHide Studio)
+    + Community: https://discord.gg/odx (Olympus Development)
     + for any queries reach out Community or DM me.
 """

@@ -269,10 +269,10 @@ class Role(commands.Cog):
     if ctx.author == ctx.guild.owner or ctx.author.top_role.position > ctx.guild.me.top_role.position:
         button = Button(label="Confirm",
                         style=discord.ButtonStyle.green,
-                        emoji="<:success:1424072640829722745>")
+                        emoji="<:olympus_tick:1227866641027698792>")
         button1 = Button(label="Cancel",
                          style=discord.ButtonStyle.red,
-                         emoji="<:error:1424072711671382076>")
+                         emoji="<:olympus_cross:1227866668152393789>")
 
         async def button_callback(interaction: discord.Interaction):
             count = 0
@@ -291,10 +291,10 @@ class Role(commands.Cog):
                                 print(e)
 
                     await interaction.channel.send(
-                        content=f"<:success:1424072640829722745> | Successfully assigned {role.mention} to {count} human(s).")
+                        content=f"<:olympus_tick:1227866641027698792> | Successfully assigned {role.mention} to {count} human(s).")
                 else:
                     await interaction.response.edit_message(
-                        content="<:cybork_notify:1227866804630720565> I am missing the required permissions. Please grant the necessary permissions and try again.",
+                        content="<:olympus_notify:1227866804630720565> I am missing the required permissions. Please grant the necessary permissions and try again.",
                         embed=None,
                         view=None)
             else:
@@ -319,7 +319,7 @@ class Role(commands.Cog):
 
         members_without_role = [member for member in ctx.guild.members if not member.bot and role not in member.roles]
         if len(members_without_role) == 0:
-            return await ctx.reply(embed=discord.Embed(description=f"<:cybork_notify:1227866804630720565> | All humans already have the {role.mention} role.", color=self.color))
+            return await ctx.reply(embed=discord.Embed(description=f"<:olympus_notify:1227866804630720565> | All humans already have the {role.mention} role.", color=self.color))
         else:
             embed = discord.Embed(
                 color=self.color,
@@ -352,10 +352,10 @@ class Role(commands.Cog):
     if ctx.author == ctx.guild.owner or ctx.author.top_role.position > ctx.guild.me.top_role.position:
         button = Button(label="Confirm",
                         style=discord.ButtonStyle.green,
-                        emoji="<:success:1424072640829722745>")
+                        emoji="<:olympus_tick:1227866641027698792>")
         button1 = Button(label="Cancel",
                          style=discord.ButtonStyle.red,
-                         emoji="<:error:1424072711671382076>")
+                         emoji="<:olympus_cross:1227866668152393789>")
 
         async def button_callback(interaction: discord.Interaction):
             count = 0
@@ -374,7 +374,7 @@ class Role(commands.Cog):
                                 print(e)
 
                     await interaction.channel.send(
-                        content=f"<:success:1424072640829722745> | Successfully added {role.mention} to {count} bot(s).")
+                        content=f"<:olympus_tick:1227866641027698792> | Successfully added {role.mention} to {count} bot(s).")
                 else:
                     await interaction.response.edit_message(
                         content="I am missing the required permission. Please grant the necessary permissions and try again.",
@@ -402,7 +402,7 @@ class Role(commands.Cog):
 
         bots_without_role = [member for member in ctx.guild.members if member.bot and role not in member.roles]
         if len(bots_without_role) == 0:
-            return await ctx.reply(embed=discord.Embed(description=f"<:cybork_notify:1227866804630720565> | All bots already have the {role.mention} role.", color=self.color))
+            return await ctx.reply(embed=discord.Embed(description=f"<:olympus_notify:1227866804630720565> | All bots already have the {role.mention} role.", color=self.color))
         else:
             embed = discord.Embed(
                 color=self.color,
@@ -435,10 +435,10 @@ class Role(commands.Cog):
     if ctx.author == ctx.guild.owner or ctx.author.top_role.position > ctx.guild.me.top_role.position:
         button = Button(label="Confirm",
                         style=discord.ButtonStyle.green,
-                        emoji="<:success:1424072640829722745>")
+                        emoji="<:olympus_tick:1227866641027698792>")
         button1 = Button(label="Cancel",
                          style=discord.ButtonStyle.red,
-                         emoji="<:error:1424072711671382076>")
+                         emoji="<:olympus_cross:1227866668152393789>")
 
         async def button_callback(interaction: discord.Interaction):
             count = 0
@@ -457,7 +457,7 @@ class Role(commands.Cog):
                                 print(e)
 
                     await interaction.channel.send(
-                        content=f"<:success:1424072640829722745> | Successfully added {role.mention} to {count} unverified member(s).")
+                        content=f"<:olympus_tick:1227866641027698792> | Successfully added {role.mention} to {count} unverified member(s).")
                 else:
                     await interaction.response.edit_message(
                         content="I am missing the required permission. Please grant the necessary permissions and try again.",
@@ -513,10 +513,10 @@ class Role(commands.Cog):
     if ctx.author == ctx.guild.owner or ctx.author.top_role.position > ctx.guild.me.top_role.position:
         button = Button(label="Confirm",
                         style=discord.ButtonStyle.green,
-                        emoji="<:success:1424072640829722745>")
+                        emoji="<:olympus_tick:1227866641027698792>")
         button1 = Button(label="Cancel",
                          style=discord.ButtonStyle.red,
-                         emoji="<:error:1424072711671382076>")
+                         emoji="<:olympus_cross:1227866668152393789>")
 
         async def button_callback(interaction: discord.Interaction):
             count = 0
@@ -534,7 +534,7 @@ class Role(commands.Cog):
                             print(e)
 
                     await interaction.channel.send(
-                        content=f"<:success:1424072640829722745> | Successfully added {role.mention} to {count} member(s).")
+                        content=f"<:olympus_tick:1227866641027698792> | Successfully added {role.mention} to {count} member(s).")
                 else:
                     await interaction.response.edit_message(
                         content="I am missing the required permission. Please grant the necessary permissions and try again.",
@@ -562,7 +562,7 @@ class Role(commands.Cog):
 
         members_without_role = [member for member in ctx.guild.members if role not in member.roles]
         if len(members_without_role) == 0:
-            return await ctx.reply(embed=discord.Embed(description=f"<:cybork_notify:1227866804630720565> | {role.mention} is already given to all the members of the server.", color=self.color))
+            return await ctx.reply(embed=discord.Embed(description=f"<:olympus_notify:1227866804630720565> | {role.mention} is already given to all the members of the server.", color=self.color))
         else:
             embed = discord.Embed(
                 color=self.color,
@@ -608,10 +608,10 @@ class Role(commands.Cog):
     if ctx.author == ctx.guild.owner or ctx.author.top_role.position > ctx.guild.me.top_role.position:
         button = Button(label="Confirm",
                         style=discord.ButtonStyle.green,
-                        emoji="<:success:1424072640829722745>")
+                        emoji="<:olympus_tick:1227866641027698792>")
         button1 = Button(label="Cancel",
                          style=discord.ButtonStyle.red,
-                         emoji="<:error:1424072711671382076>")
+                         emoji="<:olympus_cross:1227866668152393789>")
 
         async def button_callback(interaction: discord.Interaction):
             count = 0
@@ -630,7 +630,7 @@ class Role(commands.Cog):
                                 print(e)
 
                     await interaction.channel.send(
-                        content=f"<:success:1424072640829722745> | Successfully removed {role.mention} from {count} human(s).")
+                        content=f"<:olympus_tick:1227866641027698792> | Successfully removed {role.mention} from {count} human(s).")
                 else:
                     await interaction.response.edit_message(
                         content="I am missing the required permission. Please grant the necessary permissions and try again.",
@@ -690,10 +690,10 @@ class Role(commands.Cog):
     if ctx.author == ctx.guild.owner or ctx.author.top_role.position > ctx.guild.me.top_role.position:
         button = Button(label="Confirm",
                         style=discord.ButtonStyle.green,
-                        emoji="<:success:1424072640829722745>")
+                        emoji="<:olympus_tick:1227866641027698792>")
         button1 = Button(label="Cancel",
                          style=discord.ButtonStyle.red,
-                         emoji="<:error:1424072711671382076>")
+                         emoji="<:olympus_cross:1227866668152393789>")
 
         async def button_callback(interaction: discord.Interaction):
             count = 0
@@ -712,7 +712,7 @@ class Role(commands.Cog):
                                 print(e)
 
                     await interaction.channel.send(
-                        content=f"<:success:1424072640829722745> | Successfully removed {role.mention} from {count} bot(s).")
+                        content=f"<:olympus_tick:1227866641027698792> | Successfully removed {role.mention} from {count} bot(s).")
                 else:
                     await interaction.response.edit_message(
                         content="I am missing the required permission. Please grant the necessary permissions and try again.",
@@ -772,10 +772,10 @@ class Role(commands.Cog):
     if ctx.author == ctx.guild.owner or ctx.author.top_role.position > ctx.guild.me.top_role.position:
         button = Button(label="Confirm",
                         style=discord.ButtonStyle.green,
-                        emoji="<:success:1424072640829722745>")
+                        emoji="<:olympus_tick:1227866641027698792>")
         button1 = Button(label="Cancel",
                          style=discord.ButtonStyle.red,
-                         emoji="<:error:1424072711671382076>")
+                         emoji="<:olympus_cross:1227866668152393789>")
 
         async def button_callback(interaction: discord.Interaction):
             removed_count = 0
@@ -795,7 +795,7 @@ class Role(commands.Cog):
                                 print(e)
 
                     await interaction.channel.send(
-                        content=f"<:success:1424072640829722745> | Successfully removed {role.mention} from {removed_count} member(s).")
+                        content=f"<:olympus_tick:1227866641027698792> | Successfully removed {role.mention} from {removed_count} member(s).")
                 else:
                     await interaction.response.edit_message(
                         content="I am missing the required permission. Please grant the necessary permissions and try again.",
@@ -852,10 +852,10 @@ class Role(commands.Cog):
     if ctx.author == ctx.guild.owner or ctx.author.top_role.position > ctx.guild.me.top_role.position:
         button = Button(label="Yes",
                         style=discord.ButtonStyle.green,
-                        emoji="<:success:1424072640829722745>")
+                        emoji="<:olympus_tick:1227866641027698792>")
         button1 = Button(label="No",
                          style=discord.ButtonStyle.red,
-                         emoji="<:error:1424072711671382076>")
+                         emoji="<:olympus_cross:1227866668152393789>")
 
         async def button_callback(interaction: discord.Interaction):
             count = 0
@@ -875,7 +875,7 @@ class Role(commands.Cog):
                                 print(e)
 
                     await interaction.channel.send(
-                        content=f"<:success:1424072640829722745> | Successfully removed {role.mention} from {count} unverified member(s).")
+                        content=f"<:olympus_tick:1227866641027698792> | Successfully removed {role.mention} from {count} unverified member(s).")
                 else:
                     await interaction.response.edit_message(
                         content="I am missing the required permission. Please grant the necessary permissions and try again.",
@@ -927,6 +927,6 @@ class Role(commands.Cog):
 """
 @Author: Sonu Jana
     + Discord: me.sonu
-    + Community: https://discord.gg/odx (NothingHide Studio)
+    + Community: https://discord.gg/odx (Olympus Development)
     + for any queries reach out Community or DM me.
 """

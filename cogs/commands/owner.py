@@ -11,7 +11,7 @@ from typing import Optional
 from utils import Paginator, DescriptionEmbedPaginator, FieldPagePaginator, TextPaginator
 from utils.Tools import *
 from utils.config import OWNER_IDS
-from core import Cog, Cybork, Context
+from core import Cog, Olympus, Context
 import sqlite3
 import os
 import requests
@@ -124,7 +124,7 @@ async def do_removal(ctx, limit, predicate, *, before=None, after=None):
 
   spammers = Counter(m.author.display_name for m in deleted)
   deleted = len(deleted)
-  messages = [f'<:success:1424072640829722745> | {deleted} message{" was" if deleted == 1 else "s were"} removed.']
+  messages = [f'<:olympus_tick:1227866641027698792> | {deleted} message{" was" if deleted == 1 else "s were"} removed.']
   if deleted:
       messages.append("")
       spammers = sorted(spammers.items(), key=lambda t: t[1], reverse=True)
@@ -133,7 +133,7 @@ async def do_removal(ctx, limit, predicate, *, before=None, after=None):
   to_send = "\n".join(messages)
 
   if len(to_send) > 2000:
-      await ctx.send(f"<:success:1424072640829722745> | Successfully removed {deleted} messages.", delete_after=3)
+      await ctx.send(f"<:olympus_tick:1227866641027698792> | Successfully removed {deleted} messages.", delete_after=3)
   else:
       await ctx.send(to_send, delete_after=3)
 
@@ -184,28 +184,28 @@ class Owner(commands.Cog):
     @commands.is_owner()
     async def staff_add(self, ctx, user: discord.User):
         if user.id in self.staff:
-            sonu = discord.Embed(title="<:cybork_notify:1227866804630720565> Access Denied", description=f"{user} is already in the staff list.", color=0x000000)
+            sonu = discord.Embed(title="<:olympus_notify:1227866804630720565> Access Denied", description=f"{user} is already in the staff list.", color=0x000000)
             await ctx.reply(embed=sonu, mention_author=False)
         else:
             self.staff.add(user.id)
             async with aiosqlite.connect(self.db_path) as db:
                 await db.execute('INSERT OR IGNORE INTO staff (id) VALUES (?)', (user.id,))
                 await db.commit()
-            sonu2 = discord.Embed(title="<:success:1424072640829722745> Success", description=f"Added {user} to the staff list.", color=0x000000)
+            sonu2 = discord.Embed(title="<:olympus_tick:1227866641027698792> Success", description=f"Added {user} to the staff list.", color=0x000000)
             await ctx.reply(embed=sonu2, mention_author=False)
 
     @commands.command(name="staff_remove", aliases=["staffremove", "removestaff"], help="Removes a user from the staff list.")
     @commands.is_owner()
     async def staff_remove(self, ctx, user: discord.User):
         if user.id not in self.staff:
-            sonu = discord.Embed(title="<:cybork_notify:1227866804630720565> Access Denied", description=f"{user} is not in the staff list.", color=0x000000)
+            sonu = discord.Embed(title="<:olympus_notify:1227866804630720565> Access Denied", description=f"{user} is not in the staff list.", color=0x000000)
             await ctx.reply(embed=sonu, mention_author=False)
         else:
             self.staff.remove(user.id)
             async with aiosqlite.connect(self.db_path) as db:
                 await db.execute('DELETE FROM staff WHERE id = ?', (user.id,))
                 await db.commit()
-                sonu2 = discord.Embed(title="<:success:1424072640829722745> Success", description=f"Removed {user} from the staff list.", color=0x000000)
+                sonu2 = discord.Embed(title="<:olympus_tick:1227866641027698792> Success", description=f"Removed {user} from the staff list.", color=0x000000)
             await ctx.reply(embed=sonu2, mention_author=False)
 
     @commands.command(name="staff_list", aliases=["stafflist", "liststaff", "staffs"], help="Lists all staff members.")
@@ -219,7 +219,7 @@ class Owner(commands.Cog):
                 member = await self.client.fetch_user(staff_id)
                 member_list.append(f"{member.name}#{member.discriminator} (ID: {staff_id})")
             staff_display = "\n".join(member_list)
-            sonu = discord.Embed(title="<:cybork_staff:1228227884481515613> Cybork Staffs", description=f"\n{staff_display}", color=0x000000)
+            sonu = discord.Embed(title="<:olympus_staff:1228227884481515613> Olympus Staffs", description=f"\n{staff_display}", color=0x000000)
             await ctx.send(embed=sonu)
 
     @commands.command(name="slist")
@@ -233,7 +233,7 @@ class Owner(commands.Cog):
         embeds = DescriptionEmbedPaginator(
             entries=entries,
             description="",
-            title=f"Guild List of Cybork [{len(self.client.guilds)}]",
+            title=f"Guild List of Olympus [{len(self.client.guilds)}]",
             color=0x000000,
             per_page=10).get_pages()
         paginator = Paginator(ctx, embeds)
@@ -353,10 +353,10 @@ class Owner(commands.Cog):
         else:
             await ctx.send("Invalid channel ID or bot has no access to the channel.")
             
-    @commands.command(name="cybork.restart", help="Restarts the client.")
+    @commands.command(name="olympus.restart", help="Restarts the client.")
     @commands.is_owner()
     async def _restart(self, ctx: Context):
-        await ctx.reply("Restarting Cybork...")
+        await ctx.reply("Restarting Olympus...")
         restart_program()
 
     @commands.command(name="sync", help="Syncs all database.")
@@ -394,7 +394,7 @@ class Owner(commands.Cog):
         ]
         embeds = DescriptionEmbedPaginator(
             entries=entries,
-            title=f"Cybork Owners [{len(nplist)}]",
+            title=f"Olympus Owners [{len(nplist)}]",
             description="",
             per_page=10,
             color=0x000000).get_pages()
@@ -411,7 +411,7 @@ class Owner(commands.Cog):
         """ DM the user of your choice """
         try:
             await user.send(message)
-            await ctx.send(f"<:success:1424072640829722745> | Successfully Sent a DM to **{user}**")
+            await ctx.send(f"<:olympus_tick:1227866641027698792> | Successfully Sent a DM to **{user}**")
         except discord.Forbidden:
             await ctx.send("This user might be having DMs blocked or it's a bot account...")           
 
@@ -431,9 +431,9 @@ class Owner(commands.Cog):
         try:
             await ctx.guild.me.edit(nick=name)
             if name:
-                await ctx.send(f"<:success:1424072640829722745> | Successfully changed nickname to **{name}**")
+                await ctx.send(f"<:olympus_tick:1227866641027698792> | Successfully changed nickname to **{name}**")
             else:
-                await ctx.send("<:success:1424072640829722745> | Successfully removed nickname")
+                await ctx.send("<:olympus_tick:1227866641027698792> | Successfully removed nickname")
         except Exception as err:
             await ctx.send(err) 
 
@@ -448,14 +448,14 @@ class Owner(commands.Cog):
                 await member.ban(reason=reason)
                 embed = discord.Embed(
                     title="Successfully Banned",
-                    description=f"<:success:1424072640829722745> | **{member.name}** has been successfully banned from {ctx.guild.name} by the Bot Owner.",
+                    description=f"<:olympus_tick:1227866641027698792> | **{member.name}** has been successfully banned from {ctx.guild.name} by the Bot Owner.",
                     color=0x000000)
                 await ctx.reply(embed=embed, mention_author=False, delete_after=3)
                 await ctx.message.delete()
             except discord.Forbidden:
                 embed = discord.Embed(
                     title="Error!",
-                    description=f"<:cybork_notify:1227866804630720565> I do not have permission to ban **{member.name}** in this guild.",
+                    description=f"<:olympus_notify:1227866804630720565> I do not have permission to ban **{member.name}** in this guild.",
                     color=0x000000
                 )
                 await ctx.reply(embed=embed, mention_author=False, delete_after=5)
@@ -463,7 +463,7 @@ class Owner(commands.Cog):
             except discord.HTTPException:
                 embed = discord.Embed(
                     title="Error!",
-                    description=f"<:cybork_notify:1227866804630720565> An error occurred while banning **{member.name}**.",
+                    description=f"<:olympus_notify:1227866804630720565> An error occurred while banning **{member.name}**.",
                     color=0x000000
                 )
                 await ctx.reply(embed=embed, mention_author=False, delete_after=5)
@@ -481,21 +481,21 @@ class Owner(commands.Cog):
                 await ctx.guild.unban(user, reason=reason)
                 embed = discord.Embed(
                     title="Successfully Unbanned",
-                    description=f"<:success:1424072640829722745> | **{user.name}** has been successfully unbanned from {ctx.guild.name} by the Bot Owner.",
+                    description=f"<:olympus_tick:1227866641027698792> | **{user.name}** has been successfully unbanned from {ctx.guild.name} by the Bot Owner.",
                     color=0x000000
                 )
                 await ctx.reply(embed=embed, mention_author=False)
             except discord.Forbidden:
                 embed = discord.Embed(
                     title="Error!",
-                    description=f"<:cybork_notify:1227866804630720565> I do not have permission to unban **{user.name}** in this guild.",
+                    description=f"<:olympus_notify:1227866804630720565> I do not have permission to unban **{user.name}** in this guild.",
                     color=0x000000
                 )
                 await ctx.reply(embed=embed, mention_author=False)
             except discord.HTTPException:
                 embed = discord.Embed(
                     title="Error!",
-                    description=f"<:cybork_notify:1227866804630720565> An error occurred while unbanning **{user.name}**.",
+                    description=f"<:olympus_notify:1227866804630720565> An error occurred while unbanning **{user.name}**.",
                     color=0x000000
                 )
                 await ctx.reply(embed=embed, mention_author=False)
@@ -607,154 +607,6 @@ class Owner(commands.Cog):
         embed.set_footer(text=f"Created at: {guild.created_at}")
 
         await ctx.send(embed=embed)
-
-    @commands.group(name="emojis", invoke_without_command=True, hidden=True)
-    @commands.is_owner()
-    async def _emojis(self, ctx):
-        if ctx.invoked_subcommand is None:
-            import json
-            import os
-            db_path = "db/emojis.json"
-            try:
-                with open(db_path, "r") as f:
-                    emojis = json.load(f)
-            except Exception:
-                emojis = {}
-                
-            embed = discord.Embed(title="Current Bot Emojis", color=0x000000)
-            desc = "**Usage:** `emojis set <type> <new_emoji>`\n\n**Current Configurations:**\n"
-            valid_types = ["success", "error", "denied", "notify", "warning", "reason", "enabled", "bin", "user", "mod", "id"]
-            for etype in valid_types:
-                val = emojis.get(etype, "Not Set")
-                desc += f"• **{etype.title()}**: {val}\n"
-                
-            embed.description = desc
-            await ctx.reply(embed=embed)
-            
-    @_emojis.command(name="set", hidden=True)
-    @commands.is_owner()
-    async def emojis_set(self, ctx, emoji_type: str, new_emoji: str):
-        emoji_type = emoji_type.lower()
-        valid_types = ["success", "error", "denied", "notify", "warning", "reason", "enabled", "bin", "user", "mod", "id"]
-        if emoji_type not in valid_types:
-            return await ctx.reply(f"Invalid type. Choose from: `{', '.join(valid_types)}`")
-            
-        import json
-        import os
-        db_path = "db/emojis.json"
-        
-        try:
-            with open(db_path, "r") as f:
-                emojis = json.load(f)
-        except Exception as e:
-            return await ctx.reply(f"Could not load emojis db: {str(e)}")
-            
-        old_emoji = emojis.get(emoji_type)
-        if not old_emoji:
-            return await ctx.reply("Emoji type not found in db.")
-            
-        if old_emoji == new_emoji:
-            return await ctx.reply(f"The `{emoji_type}` is already set to this emoji.")
-            
-        # Start searching and replacing
-        message = await ctx.reply(f"Searching and replacing the `{emoji_type}` emoji globally... Please wait.")
-        count = 0
-        
-        for root, dirs, files in os.walk(os.getcwd()):
-            if '.git' in root or '__pycache__' in root or 'venv' in root:
-                continue
-            for file in files:
-                if file.endswith('.py') or file.endswith('.json'):
-                    filepath = os.path.join(root, file)
-                    # Don't edit this own file's hardcode string if it messes up the mapping
-                    try:
-                        with open(filepath, 'r', encoding='utf-8') as f:
-                            content = f.read()
-                        if old_emoji in content:
-                            new_content = content.replace(old_emoji, new_emoji)
-                            with open(filepath, 'w', encoding='utf-8') as f:
-                                f.write(new_content)
-                            count += 1
-                    except:
-                        pass
-        
-        emojis[emoji_type] = new_emoji
-        with open(db_path, "w") as f:
-            json.dump(emojis, f, indent=4)
-            
-        await message.edit(content=f"Successfully changed the `{emoji_type}` emoji to {new_emoji} across **{count}** files. **Please restart the bot for the new emojis to fully apply!**")
-
-    @commands.group(name="urls", invoke_without_command=True, hidden=True)
-    @commands.is_owner()
-    async def _urls(self, ctx):
-        if ctx.invoked_subcommand is None:
-            import json
-            import os
-            db_path = "db/urls.json"
-            try:
-                with open(db_path, "r") as f:
-                    urls = json.load(f)
-            except Exception:
-                urls = {}
-                
-            embed = discord.Embed(title="Current Bot URLs", color=0x000000)
-            desc = "**Usage:** `urls set <type> <new_url>`\n\n**Current Configurations:**\n"
-            for utype in ["support", "support2", "invite"]:
-                val = urls.get(utype, "Not Set")
-                desc += f"• **{utype.title()}**: {val}\n"
-                
-            embed.description = desc
-            await ctx.reply(embed=embed)
-            
-    @_urls.command(name="set", hidden=True)
-    @commands.is_owner()
-    async def urls_set(self, ctx, url_type: str, new_url: str):
-        url_type = url_type.lower()
-        if url_type not in ["support", "support2", "invite"]:
-            return await ctx.reply("Invalid type. Choose from: `support` (discord.com format), `support2` (discord.gg format), `invite`")
-            
-        import json
-        import os
-        db_path = "db/urls.json"
-        
-        try:
-            with open(db_path, "r") as f:
-                urls = json.load(f)
-        except Exception as e:
-            return await ctx.reply(f"Could not load urls db: {str(e)}")
-            
-        old_url = urls.get(url_type)
-        if not old_url:
-            return await ctx.reply("URL type not found in db.")
-            
-        if old_url == new_url:
-            return await ctx.reply(f"The `{url_type}` is already set to this URL.")
-            
-        message = await ctx.reply(f"Searching and replacing the `{url_type}` URL globally... Please wait.")
-        count = 0
-        
-        for root, dirs, files in os.walk(os.getcwd()):
-            if '.git' in root or '__pycache__' in root or 'venv' in root:
-                continue
-            for file in files:
-                if file.endswith('.py') or file.endswith('.json'):
-                    filepath = os.path.join(root, file)
-                    try:
-                        with open(filepath, 'r', encoding='utf-8') as f:
-                            content = f.read()
-                        if old_url in content:
-                            new_content = content.replace(old_url, new_url)
-                            with open(filepath, 'w', encoding='utf-8') as f:
-                                f.write(new_content)
-                            count += 1
-                    except:
-                        pass
-        
-        urls[url_type] = new_url
-        with open(db_path, "w") as f:
-            json.dump(urls, f, indent=4)
-            
-        await message.edit(content=f"Successfully changed the `{url_type}` URL to {new_url} across **{count}** files. **Please restart the bot to fully apply!**")
 
     @commands.command()
     @commands.is_owner()
@@ -920,7 +772,7 @@ class Owner(commands.Cog):
     async def _owner_help(self, ctx):
         
         embed = Embed(title="Owner Commands",
-                      description="`staffadd` ,   `staffremove` ,   `stafflist` , `slist` ,   `getinvite <guild-id>` ,   `getguild <channel-id>` ,   `mutual <user>` ,   `guildban <guild_id> <user_id>` ,   `guildunban <guild_id> <user_id>` ,   `cybork.restart` ,   `servertour` ,   `forcepurgebots` , `forcepurgeuser` ,   `ownerban` , `bdg add <user> <badge>` ,   `bdg remove <user> <badge>` ,   `global <subcommand>` ,   `np <subcommand>` ,   `autonp <subcommand>`",
+                      description="`staffadd` ,   `staffremove` ,   `stafflist` , `slist` ,   `getinvite <guild-id>` ,   `getguild <channel-id>` ,   `mutual <user>` ,   `guildban <guild_id> <user_id>` ,   `guildunban <guild_id> <user_id>` ,   `olympus.restart` ,   `servertour` ,   `forcepurgebots` , `forcepurgeuser` ,   `ownerban` , `bdg add <user> <badge>` ,   `bdg remove <user> <badge>` ,   `global <subcommand>` ,   `np <subcommand>` ,   `autonp <subcommand>`",
                       color=0x000000)
         await ctx.send(embed=embed)
 

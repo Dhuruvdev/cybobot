@@ -31,7 +31,7 @@ class BanView(ui.View):
         modal = ReasonModal(user=self.user, author=self.author, view=self)
         await interaction.response.send_modal(modal)
 
-    @ui.button(style=discord.ButtonStyle.gray, emoji="<:cybork_bin:1254336650075701308>")
+    @ui.button(style=discord.ButtonStyle.gray, emoji="<:olympus_bin:1254336650075701308>")
     async def delete(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.message.delete()
 
@@ -59,7 +59,7 @@ class AlreadyUnbannedView(ui.View):
         modal = ReasonModal(user=self.user, author=self.author, view=self)
         await interaction.response.send_modal(modal)
 
-    @ui.button(style=discord.ButtonStyle.gray, emoji="<:cybork_bin:1254336650075701308>")
+    @ui.button(style=discord.ButtonStyle.gray, emoji="<:olympus_bin:1254336650075701308>")
     async def delete(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.message.delete()
 
@@ -75,16 +75,16 @@ class ReasonModal(ui.Modal):
     async def on_submit(self, interaction: discord.Interaction):
         reason = self.reason_input.value or "No reason provided"
         try:
-            await self.user.send(f"<a:cybork_WarnFlash:1272569018183843874> You have been Banned from **{self.author.guild.name}** by **{self.author}**. Reason: {reason or 'No reason provided'}")
+            await self.user.send(f"<a:olympus_WarnFlash:1272569018183843874> You have been Banned from **{self.author.guild.name}** by **{self.author}**. Reason: {reason or 'No reason provided'}")
             dm_status = "Yes"
         except discord.Forbidden:
             dm_status = "No"
         except discord.HTTPException:
             dm_status = "No"
 
-        embed = discord.Embed(description=f"**<:cyborkUser:1294654665895579721> Target User:** [{self.user}](https://discord.com/users/{self.user.id})\n<:cyborkMention:1294654604998475856> **User Mention:** {self.user.mention}\n**<:cyborkDM:1295595078122999915> DM Sent:** {dm_status}\n**<:cyborkReason:1295595129809141812> Reason:** {reason}", color=0x000000)
+        embed = discord.Embed(description=f"**<:olympusUser:1294654665895579721> Target User:** [{self.user}](https://discord.com/users/{self.user.id})\n<:olympusMention:1294654604998475856> **User Mention:** {self.user.mention}\n**<:olympusDM:1295595078122999915> DM Sent:** {dm_status}\n**<:olympusReason:1295595129809141812> Reason:** {reason}", color=0x000000)
         embed.set_author(name=f"Successfully Banned {self.user.name}", icon_url=self.user.avatar.url if self.user.avatar else self.user.default_avatar.url)
-        embed.add_field(name="<:cyborkMod:1295601558985379852> Moderator:", value=interaction.user.mention, inline=False)
+        embed.add_field(name="<:olympusMod:1295601558985379852> Moderator:", value=interaction.user.mention, inline=False)
         embed.set_footer(text=f"Requested by {self.author}", icon_url=self.author.avatar.url if self.author.avatar else self.author.default_avatar.url)
         embed.timestamp = discord.utils.utcnow()
 
@@ -153,9 +153,9 @@ class Unban(commands.Cog):
         await ctx.guild.unban(user, reason=f"Unban requested by {ctx.author} for reason: {reason or 'No reason provided'}")
 
         reasonn = reason or "No reason provided"
-        embed = discord.Embed(description=f"**<:cyborkUser:1294654665895579721> Target User:** [{user}](https://discord.com/users/{user.id})\n**<:cyborkMention:1294654604998475856> User Mention:** {user.mention}\n**<:cyborkDM:1295595078122999915> DM Sent:** {dm_status}\n**<:cyborkReason:1295595129809141812> Reason:** {reasonn}", color=self.color)
+        embed = discord.Embed(description=f"**<:olympusUser:1294654665895579721> Target User:** [{user}](https://discord.com/users/{user.id})\n**<:olympusMention:1294654604998475856> User Mention:** {user.mention}\n**<:olympusDM:1295595078122999915> DM Sent:** {dm_status}\n**<:olympusReason:1295595129809141812> Reason:** {reasonn}", color=self.color)
         embed.set_author(name=f"Successfully Unbanned {user.name}", icon_url=self.get_user_avatar(user))
-        embed.add_field(name="<:cyborkMod:1295601558985379852> Moderator:", value=ctx.author.mention, inline=False)
+        embed.add_field(name="<:olympusMod:1295601558985379852> Moderator:", value=ctx.author.mention, inline=False)
         embed.set_footer(text=f"Requested by {ctx.author}", icon_url=self.get_user_avatar(ctx.author))
         embed.timestamp = discord.utils.utcnow()
 
@@ -167,6 +167,6 @@ class Unban(commands.Cog):
 """
 @Author: Sonu Jana
     + Discord: me.sonu
-    + Community: https://discord.gg/odx (NothingHide Studio)
+    + Community: https://discord.gg/odx (Olympus Development)
     + for any queries reach out Community or DM me.
 """
